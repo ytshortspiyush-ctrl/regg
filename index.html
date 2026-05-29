@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+</head>
+<body>
+
+<h2>Register</h2>
+
+<input type="text" id="mobile" placeholder="Mobile Number"><br><br>
+<input type="password" id="password" placeholder="Password"><br><br>
+
+<button onclick="register()">Register</button>
+
+<script>
+function register() {
+
+    const mobile = document.getElementById("mobile").value;
+    const password = document.getElementById("password").value;
+
+    fetch("https://script.google.com/macros/s/AKfycbw2EsFlem4h_Jeo9SR4q_kG4JdC16Zm6uTu7GeZ4qd5D7VnvxclfV-3ZbYiEHHrExOY/exec", {
+        method: "POST",
+        body: JSON.stringify({
+            mobile: mobile,
+            password: password
+        })
+    })
+    .then(res => res.text())
+    .then(data => {
+        alert("Registration Successful!");
+    });
+}
+</script>
+
+</body>
+</html>
